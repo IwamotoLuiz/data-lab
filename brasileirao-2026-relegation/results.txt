@@ -1,0 +1,43 @@
+Brasileirao 2026, round 38: 100,000 simulations (league avg 1.33 goals per team per game)
+
+Model odds for the relegation games (home win / draw / away win, expected goals):
+           Remo x Corinthians    33.9% /  26.9% /  39.2%   xG 1.20 x 1.31
+         Gremio x Mirassol       44.0% /  28.1% /  28.0%   xG 1.30 x 0.98
+         Santos x Botafogo       58.4% /  20.7% /  20.9%   xG 2.10 x 1.18
+       Cruzeiro x Internacional  59.1% /  22.0% /  18.9%   xG 1.90 x 0.98
+
+Relegation probability (17th to 20th), and given the team's own result:
+  team           relegated    if win   if draw   if loss
+  Remo              100.0%    100.0%    100.0%    100.0%
+  Chapecoense       100.0%    100.0%    100.0%    100.0%
+  Internacional      83.5%     12.6%    100.0%    100.0%
+  Gremio             61.5%     12.2%    100.0%    100.0%
+  Botafogo           43.0%      0.0%     54.1%     54.4%
+  Mirassol           12.1%      0.0%      0.0%     27.5%
+  Corinthians         0.0%      0.0%      0.0%      0.0%
+  Flamengo            0.0%
+  Palmeiras           0.0%
+  Cruzeiro            0.0%
+  Fluminense          0.0%
+  Athletico-PR        0.0%
+  Bahia               0.0%
+  Santos              0.0%
+  Atletico-MG         0.0%
+  Bragantino          0.0%
+  Vasco               0.0%
+  Sao Paulo           0.0%
+  Coritiba            0.0%
+  Vitoria             0.0%
+
+Most likely pair to join Remo and Chapecoense:
+  Gremio + Internacional: 49.7%
+  Botafogo + Internacional: 28.0%
+  Botafogo + Gremio: 10.2%
+  Internacional + Mirassol: 5.7%
+  Botafogo + Mirassol: 4.8%
+  Gremio + Mirassol: 1.6%
+
+Simulations where 16th and 17th tie on points, wins, GD, goals for and head-to-head
+(decided by cards, simulated as a coin flip, so each team's number above can move by half of this):
+  Gremio x Mirassol: 7.65%
+  Gremio x Internacional: 0.04%

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rebaixamento Brasileirão 2026</title>
+<style>
+  :root {
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --series-1: #257de0;
+    --baseline: #d0d0d0;
+    --track: 300px; /* 100% */
+  }
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    width: 600px; height: 600px; padding: 40px 40px 32px;
+    background: var(--surface-1); color: var(--text-primary);
+    font-family: "Fira Sans", "DejaVu Sans", sans-serif;
+    display: flex; flex-direction: column;
+  }
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.3px; }
+  .sub { margin-top: 8px; font-size: 16px; line-height: 1.35; color: var(--text-secondary); }
+  .rows { margin-top: 25px; display: flex; flex-direction: column; } /* no gap: keeps the baseline continuous */
+  .row { display: grid; grid-template-columns: 150px 1fr; align-items: center; }
+  .team { font-size: 18px; font-weight: 600; }
+  .match { margin-top: 2px; font-size: 13px; color: var(--text-secondary); }
+  .plot { display: flex; align-items: center; height: 70px; border-left: 1px solid var(--baseline); }
+  .bar { height: 24px; background: var(--series-1); border-radius: 0 4px 4px 0; }
+  .val { margin-left: 10px; }
+  .pct { font-size: 20px; font-weight: 700; line-height: 1.1; }
+  .n { font-size: 13px; color: var(--text-secondary); }
+  .foot { margin-top: auto; font-size: 12.5px; line-height: 1.45; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+  <h1>Quem cai hoje à noite?</h1>
+  <p class="sub">Chance de rebaixamento na última rodada do Brasileirão 2026,<br>em 1 milhão de simulações</p>
+
+  <div class="rows" id="rows"></div>
+
+  <p class="foot">Remo e Chapecoense já estão rebaixados, sobram 2 vagas. Modelo: força de ataque e defesa
+    pelos gols das 37 rodadas, mando de campo e distribuição de Poisson. Jogos em 02/12/2026, às 21h30.</p>
+
+<script>
+  // From results-1m.txt (seed 2026): relegations out of 1,000,000 runs.
+  const N = 1_000_000;
+  const data = [
+    ["Internacional", "x Cruzeiro, fora", 834198],
+    ["Grêmio", "x Mirassol, em casa", 614328],
+    ["Botafogo", "x Santos, fora", 430823],
+    ["Mirassol", "x Grêmio, fora", 120567],
+    ["Corinthians", "x Remo, fora", 84],
+  ];
+  const pct = n => {
+    const p = 100 * n / N;
+    return p.toLocaleString("pt-BR", { maximumFractionDigits: p < 1 ? 3 : 1, minimumFractionDigits: 1 }) + "%";
+  };
+  document.getElementById("rows").innerHTML = data.map(([team, match, n]) => `
+    <div class="row">
+      <div><div class="team">${team}</div><div class="match">${match}</div></div>
+      <div class="plot">
+        <div class="bar" style="width: calc(var(--track) * ${n / N})"></div>
+        <div class="val"><div class="pct">${pct(n)}</div><div class="n">${n.toLocaleString("pt-BR")} quedas</div></div>
+      </div>
+    </div>`).join("");
+</script>
+</body>
+</html>
